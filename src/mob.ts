@@ -90,6 +90,17 @@ const endGameAnim = ticker(3e3)
 const frames = [0, 1, 2, 1]
 const maxFrames = frames.length
 
+const coins = {
+    [MobType.mob0]: 2,
+    [MobType.mob1]: 3,
+    [MobType.mob2]: 4,
+    [MobType.mob3]: 5,
+    [MobType.mob0boss]: 4,
+    [MobType.mob1boss]: 6,
+    [MobType.mob2boss]: 8,
+    [MobType.mob3boss]: 10,
+}
+
 const healths = {
     [MobType.mob0]: MOB0_HEALTH,
     [MobType.mob1]: MOB1_HEALTH,
@@ -590,6 +601,10 @@ export const loadMob = () => {
     })
 }
 
+const getNumCoins = (type: MobType) => {
+    return coins[type]
+}
+
 /** returns mob index */
 const spawnMob = (type: MobType) => {
     const spawnPos = angleToVec(rand(0, Math.PI * 2))
@@ -628,8 +643,11 @@ export const attackMob = (id: number, dmg: number) => {
     if (E.health[id] <= 0) {
         E.active[id] = false
         freePool.push(id)
-        dropCoin(E.x[id], E.y[id])
-        stats.score += 1
+        let numCoins = getNumCoins(E.type[id])
+        for (let i = 0; i < numCoins; i++) {
+            dropCoin(E.x[id] + i, E.y[id] + i)
+        }
+        stats.score += numCoins
     } else {
         E.dmgTicker[id] = DMG_BLINK_ANIM_TIME
     }

@@ -28,7 +28,7 @@ export const DDGREEN = "#4e584a"
 // general
 export const SPRITE_ANIM_RATE_MS = 200
 export const SPAWN_RADIUS = WIDTH / 2
-export const COIN_XP = 10
+export const COIN_XP = 5
 export const COIN_PICKUP_SPEED = 0.16
 export const VULNERABILITY_MS = 700
 

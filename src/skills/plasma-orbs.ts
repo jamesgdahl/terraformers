@@ -88,8 +88,8 @@ export class PlasmaOrbs implements Skill {
                                 mobid,
                                 this.orbs.x[i] - 4,
                                 this.orbs.y[i] - 4,
-                                SIZE,
-                                SIZE,
+                                SIZE + 8,
+                                SIZE + 8,
                             )
                         ) {
                             attackMob(mobid, this.orbsDmg)
