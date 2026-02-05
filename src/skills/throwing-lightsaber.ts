@@ -124,10 +124,10 @@ export class ThrowingLightsaber implements Skill {
                                 if (
                                     isHittingMob(
                                         mobid,
-                                        this.sabers.x[i],
-                                        this.sabers.y[i],
-                                        16,
-                                        16,
+                                        this.sabers.x[i] - 4,
+                                        this.sabers.y[i] - 4,
+                                        16 + 10,
+                                        16 + 10,
                                     )
                                 ) {
                                     attackMob(mobid, this.dmg)

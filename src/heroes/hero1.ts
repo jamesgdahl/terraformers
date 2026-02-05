@@ -46,11 +46,12 @@ export class Hero1 extends Hero {
             skill.getUpgrades().forEach((upgrade) => upgrades.push(upgrade))
         })
 
-        while (upgrades.length < 3) {
+        while (upgrades.length < 4) {
             upgrades.push(this.healSkill.getUpgrades()[0])
         }
 
         return [
+            extractRandom(upgrades),
             extractRandom(upgrades),
             extractRandom(upgrades),
             extractRandom(upgrades),

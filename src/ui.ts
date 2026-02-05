@@ -23,7 +23,7 @@ import { loadTitle, resumeGame, Scene, startGame } from "./scene"
 import { stats } from "./stat"
 import { Upgrade } from "./upgrade"
 
-type UpgradeId = 0 | 1 | 2
+type UpgradeId = 0 | 1 | 2 | 3
 let hoveredUpgrade: UpgradeId = 0
 const upgrades: Upgrade[] = []
 const selectUpgrade = (id: UpgradeId) => () => {
@@ -107,24 +107,32 @@ const startBtn = btn(
 )
 const upgrade1btn = btn(
     ~~(WIDTH / 7) * 1,
-    ~~(HEIGHT / 2) - 10,
+    ~~(HEIGHT / 2) - 16,
     BTN_SIZE,
     BTN_SIZE,
     selectUpgrade(0),
 )
 const upgrade2btn = btn(
-    ~~(WIDTH / 7) * 3,
-    ~~(HEIGHT / 2) - 10,
+    ~~(WIDTH / 7) * 2.5,
+    ~~(HEIGHT / 2) - 16,
     BTN_SIZE,
     BTN_SIZE,
     selectUpgrade(1),
 )
 const upgrade3btn = btn(
-    ~~(WIDTH / 7) * 5,
-    ~~(HEIGHT / 2) - 10,
+    ~~(WIDTH / 7) * 4,
+    ~~(HEIGHT / 2) - 16,
     BTN_SIZE,
     BTN_SIZE,
     selectUpgrade(2),
+)
+
+const upgrade4btn = btn(
+    ~~(WIDTH / 7) * 5.5,
+    ~~(HEIGHT / 2) - 16,
+    BTN_SIZE,
+    BTN_SIZE,
+    selectUpgrade(3),
 )
 
 export const updateUI = (dt: number) => {
@@ -141,18 +149,21 @@ export const updateUI = (dt: number) => {
             upgrade1btn.update()
             upgrade2btn.update()
             upgrade3btn.update()
+            upgrade4btn.update()
             hoveredUpgrade = upgrade1btn.hovered
                 ? 0
                 : upgrade2btn.hovered
                   ? 1
                   : upgrade3btn.hovered
                     ? 2
-                    : hoveredUpgrade
+                      : upgrade4btn.hovered
+                      ? 3
+                      : hoveredUpgrade
             if (keys.btnp.rt) {
-                hoveredUpgrade = clamp(hoveredUpgrade + 1, 0, 2) as UpgradeId
+                hoveredUpgrade = clamp(hoveredUpgrade + 1, 0, 3) as UpgradeId
             }
             if (keys.btnp.lf) {
-                hoveredUpgrade = clamp(hoveredUpgrade - 1, 0, 2) as UpgradeId
+                hoveredUpgrade = clamp(hoveredUpgrade - 1, 0, 3) as UpgradeId
             }
             if (keys.btnp.spc) {
                 if (hoveredUpgrade === 0) {
@@ -163,6 +174,9 @@ export const updateUI = (dt: number) => {
                 }
                 if (hoveredUpgrade === 2) {
                     upgrade3btn.click()
+                }
+                if (hoveredUpgrade === 3) {
+                    upgrade4btn.click()
                 }
             }
             break
@@ -312,6 +326,13 @@ export const renderUI = (ctx: CTX, assets: Assets) => {
                 BTN_SIZE,
             )
             ctx.drawImage(
+                assets.eBg,
+                upgrade4btn.x,
+                upgrade4btn.y,
+                BTN_SIZE,
+                BTN_SIZE,
+            )
+            ctx.drawImage(
                 assets[upgrades[0].sprite] as HTMLImageElement,
                 upgrade1btn.x,
                 upgrade1btn.y,
@@ -329,6 +350,13 @@ export const renderUI = (ctx: CTX, assets: Assets) => {
                 assets[upgrades[2].sprite] as HTMLImageElement,
                 upgrade3btn.x,
                 upgrade3btn.y,
+                BTN_SIZE,
+                BTN_SIZE,
+            )
+            ctx.drawImage(
+                assets[upgrades[3].sprite] as HTMLImageElement,
+                upgrade4btn.x,
+                upgrade4btn.y,
                 BTN_SIZE,
                 BTN_SIZE,
             )
@@ -353,18 +381,24 @@ export const renderUI = (ctx: CTX, assets: Assets) => {
                 upgrade3btn.x,
                 upgrade3btn.y + BTN_SIZE + 5,
             )
+            renderFontTex(
+                ctx,
+                upgrades[3].label,
+                upgrade4btn.x,
+                upgrade4btn.y + BTN_SIZE + 5,
+            )
 
             // highlight selected
             ctx.strokeStyle = WHITE
             ctx.strokeRect(
-                ~~(WIDTH / 7) * (hoveredUpgrade * 2 + 1),
+                ~~(WIDTH / 7) * (hoveredUpgrade * 1.5 + 1),
                 upgrade1btn.y,
                 BTN_SIZE,
                 BTN_SIZE,
             )
             ctx.drawImage(
                 assets.eArrow,
-                ~~(WIDTH / 7) * (hoveredUpgrade * 2 + 1) + 6,
+                ~~(WIDTH / 7) * (hoveredUpgrade * 1.5 + 1) + 6,
                 upgrade1btn.y + 48 + (buttonBlink ? 2 : 0),
                 BTN_SIZE / 2,
                 BTN_SIZE / 2,
